@@ -1,6 +1,6 @@
 # Port Status Monitoring Tool (POX Controller)
 
-## 👤 Student Details
+## 👤 Details
 - **Name:** Prajwal M  
 - **Username:** PixelAlgorithm  
 - **SRN:** PES2UG24CS910  
@@ -77,7 +77,7 @@ sudo ovs-ofctl dump-flows s1
 
 ### 🔹 1. Controller Initialization and Switch Connection
 
-**What it shows:** POX controller successfully started and the switch has connected to the controller.
+POX controller successfully started and the switch has connected to the controller.
 
 ![Controller Initialization and Switch Connection](images/Controller%20Initialization%20and%20Switch%20Connection.png)
 
@@ -85,37 +85,28 @@ sudo ovs-ofctl dump-flows s1
 
 ### 🔹 2. Allowed Traffic Between Hosts (h2 to h3)
 
-**What it shows:** h2 → h3 communication works normally — pings are successful.
+ h2 → h3 communication works normally — pings are successful.
 
 #### 🖥️ Terminal Screenshot
 
 ![Allowed Traffic Between Hosts (h2 to h3)](images/%20Allowed%20Traffic%20Between%20Hosts%20(h2%20to%20h3).png)
 
+![Allowed Traffic Statistics (h2 to h3) - 2](images/Allowed%20Traffic%20Statistics%20(h2%20to%20h3)%20-%202.png)
 #### 🔬 Wireshark Analysis
 
-**What it shows:** ICMP packets flowing successfully between h2 and h3, captured in Wireshark.
+ICMP packets flowing successfully between h2 and h3, captured in Wireshark.
 
 ![Allowed Traffic Between Hosts (h2 to h3) – Wireshark](images/Allowed%20Traffic%20Between%20Hosts%20(h2%20to%20h3)%20%E2%80%93%20Wireshark.png)
-
-#### 📈 Traffic Statistics (Alternative View)
-
-**What it shows:** Alternate perspective / statistics for the allowed traffic between h2 and h3.
-
-![Allowed Traffic Statistics (h2 to h3) - 2](images/Allowed%20Traffic%20Statistics%20(h2%20to%20h3)%20-%202.png)
 
 ---
 
 ### 🔹 3. Blocked Traffic Scenario (h1 to h2)
 
-**What it shows:** h1 traffic is blocked by the controller since h1 is connected on Port 1 which is set to DROP.
+h1 traffic is blocked by the controller since h1 is connected on Port 1 which is set to DROP.
 
 #### 🖥️ Terminal Screenshot
 
 ![Blocked Traffic Scenario (h1 to h2)](images/Blocked%20Traffic%20Scenario%20(h1%20to%20h2).png)
-
-#### 📈 Traffic Statistics (Alternative View)
-
-**What it shows:** Alternate perspective / statistics confirming the blocked traffic between h1 and h2.
 
 ![Blocked Traffic Statistics (h1 to h2)-2](images/Blocked%20Traffic%20Statistics%20(h1%20to%20h2)-2.png)
 
@@ -123,7 +114,7 @@ sudo ovs-ofctl dump-flows s1
 
 ### 🔹 4. Controller Log — Traffic Blocking Enforcement
 
-**What it shows:** Controller logs confirming that the blocking policy is being enforced for Port 1 traffic.
+Controller logs confirming that the blocking policy is being enforced for Port 1 traffic.
 
 ![Controller Log Showing Traffic Blocking Enforcement](images/Controller%20Log%20Showing%20Traffic%20Blocking%20Enforcement.png)
 
@@ -131,7 +122,7 @@ sudo ovs-ofctl dump-flows s1
 
 ### 🔹 5. Port Status Detection and Controller Policy Execution
 
-**What it shows:** Controller detecting port status events and applying the corresponding policy (DROP/FLOOD) dynamically.
+ Controller detecting port status events and applying the corresponding policy (DROP/FLOOD) dynamically.
 
 ![Port Status Detection and Controller Policy Execution](images/Port%20Status%20Detection%20and%20Controller%20Policy%20Execution.png)
 
@@ -139,7 +130,7 @@ sudo ovs-ofctl dump-flows s1
 
 ### 🔹 6. Port Down Event and Failure Scenario
 
-**What it shows:** The link between s1 and h1 is brought down simulating a port failure; controller responds accordingly.
+The link between s1 and h1 is brought down simulating a port failure; controller responds accordingly.
 
 #### 🖥️ Terminal Screenshot
 
@@ -147,7 +138,7 @@ sudo ovs-ofctl dump-flows s1
 
 #### 🔬 Wireshark Analysis
 
-**What it shows:** No ICMP packets are flowing after the port goes DOWN — Wireshark confirms traffic is dropped.
+ No ICMP packets are flowing after the port goes DOWN — Wireshark confirms traffic is dropped.
 
 ![Port Down Event and Failure Scenario – Wireshark](images/Port%20Down%20Event%20and%20Failure%20Scenario%20%E2%80%93%20Wireshark.png)
 
@@ -155,7 +146,7 @@ sudo ovs-ofctl dump-flows s1
 
 ### 🔹 7. Network Unreachable After Port Down
 
-**What it shows:** After the port goes DOWN, pings to h1 fail with "Network Unreachable", confirming DROP rule is active.
+After the port goes DOWN, pings to h1 fail with "Network Unreachable", confirming DROP rule is active.
 
 ![Network Unreachable After Port Down](images/Network%20Unreachable%20After%20Port%20Down.png)
 
@@ -163,7 +154,7 @@ sudo ovs-ofctl dump-flows s1
 
 ### 🔹 8. Flow Table Entries (Match–Action Rules)
 
-**What it shows:** OpenFlow flow table dump from switch s1, showing DROP rule for Port 1 and FLOOD for other ports.
+ OpenFlow flow table dump from switch s1, showing DROP rule for Port 1 and FLOOD for other ports.
 
 ![Flow Table Entries (Match–Action Rules)](images/Flow%20Table%20Entries%20(Match%E2%80%93Action%20Rules).png)
 
